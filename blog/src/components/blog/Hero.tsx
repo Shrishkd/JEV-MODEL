@@ -3,7 +3,8 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useCurrency } from "@/lib/currency";
-import { ProbBar, SimBadge } from "@/components/ui";
+import { GitHubIcon, ProbBar, SimBadge } from "@/components/ui";
+import { AUTHOR } from "@/lib/links";
 
 const EXAMPLES = [
   {
@@ -87,6 +88,26 @@ export function Hero() {
             <b className="text-ink">probability for every option you allowed</b>, with a calibrated confidence. It does this in
             milliseconds and for almost no cost.
           </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.18 }}
+            className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-ink-3"
+          >
+            <span aria-hidden className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-jev to-cyan text-xs font-semibold text-white">
+              {AUTHOR.name[0]}
+            </span>
+            <span>
+              Researched &amp; built by{" "}
+              <a href={AUTHOR.github} target="_blank" rel="noreferrer" className="font-medium text-ink hover:text-jev-soft">
+                {AUTHOR.name}
+              </a>
+            </span>
+            <span aria-hidden className="text-line-2">·</span>
+            <a href={AUTHOR.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink-2">
+              <GitHubIcon /> @{AUTHOR.handle}
+            </a>
+          </motion.div>
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

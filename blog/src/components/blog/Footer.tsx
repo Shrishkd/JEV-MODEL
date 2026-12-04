@@ -1,4 +1,6 @@
 import { Logo } from "./Nav";
+import { GitHubIcon } from "@/components/ui";
+import { AUTHOR } from "@/lib/links";
 
 const SOURCES: [string, string][] = [
   ["CampusX: Jev by TypeSafe AI (video)", "https://youtu.be/0zFfcEr1e9U"],
@@ -42,6 +44,19 @@ export function Footer() {
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p>
+            Researched, designed &amp; built by{" "}
+            <a href={AUTHOR.github} target="_blank" rel="noreferrer" className="font-medium text-ink-2 hover:text-jev-soft">
+              {AUTHOR.name}
+            </a>
+          </p>
+          <a href={AUTHOR.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink-2">
+            <GitHubIcon /> github.com/{AUTHOR.handle}
+          </a>
         </div>
       </div>
     </footer>
