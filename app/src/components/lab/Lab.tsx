@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Logo } from "@/components/Logo";
-import { BLOG_URL } from "@/lib/links";
-import { Pill, Tabs } from "@/components/ui";
+import { AUTHOR, BLOG_URL } from "@/lib/links";
+import { GitHubIcon, Pill, Tabs } from "@/components/ui";
 import { CurrencyToggle } from "@/lib/currency";
 import { QUOTA_EVENT } from "@/lib/lab/client";
 import { RaceTab } from "./RaceTab";
@@ -49,7 +49,16 @@ export function Lab() {
           </a>
           <span className="text-ink-3">/</span>
           <span className="font-medium">BERT vs JEV Lab</span>
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-4">
+            <a
+              href={AUTHOR.github}
+              target="_blank"
+              rel="noreferrer"
+              title={`${AUTHOR.name} on GitHub`}
+              className="hidden items-center gap-1.5 text-xs text-ink-3 hover:text-ink sm:inline-flex"
+            >
+              <GitHubIcon /> by {AUTHOR.name}
+            </a>
             <CurrencyToggle />
           </div>
         </div>
@@ -87,6 +96,25 @@ export function Lab() {
           </div>
         </div>
       </main>
+
+      <footer className="mt-10 border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p>
+            Moodify 2.0 · designed &amp; built by{" "}
+            <a href={AUTHOR.github} target="_blank" rel="noreferrer" className="font-medium text-ink-2 hover:text-jev-soft">
+              {AUTHOR.name}
+            </a>
+          </p>
+          <div className="flex items-center gap-4">
+            <a href={BLOG_URL} className="hover:text-ink-2">
+              Read the JEV explainer →
+            </a>
+            <a href={AUTHOR.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink-2">
+              <GitHubIcon /> @{AUTHOR.handle}
+            </a>
+          </div>
+        </div>
+      </footer>
     </>
   );
 }
